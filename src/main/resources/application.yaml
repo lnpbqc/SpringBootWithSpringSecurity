@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: laundry-java
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/zjy?serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    username: root
+    password: lnpbqc
+  jpa:
+    show-sql: true
+    database: mysql
+    hibernate:
+      ddl-auto: update
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000, expireAfterWrite=10s
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+
+jwt:
+  secret: fitness-admin-secret-key-2026-change-in-production
+  expiration: 86400000
+
+server:
+  port: 8080
