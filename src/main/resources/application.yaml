@@ -1,11 +1,31 @@
+lnpbqc:
+  properties:
+    project-name: template
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+    database:
+      host: localhost
+      port: 3307
+      database-name: template
+      username: root
+      password: lnpbqc
+    port: 8080
+    jwt:
+      secret: test_secret_lnpbqc_408
+      expiration: 86400000
+    upload-path: ./uploads
+
+
+
 spring:
   application:
-    name: laundry-java
+    name: ${lnpbqc.properties.project-name}
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/zjy?serverTimezone=Asia/Shanghai&characterEncoding=utf-8
-    username: root
-    password: lnpbqc
+    url: jdbc:mysql://${lnpbqc.properties.database.host}:${lnpbqc.properties.database.port}/${lnpbqc.properties.database.database-name}?serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    username: ${lnpbqc.properties.database.username}
+    password: ${lnpbqc.properties.database.password}
   jpa:
     show-sql: true
     database: mysql
@@ -17,6 +37,10 @@ spring:
     type: caffeine
     caffeine:
       spec: maximumSize=1000, expireAfterWrite=10s
+  servlet:
+    multipart:
+      max-file-size: ${lnpbqc.properties.multipart.max-file-size}
+      max-request-size: ${lnpbqc.properties.multipart.max-request-size}
 
 springdoc:
   api-docs:
@@ -26,8 +50,8 @@ springdoc:
 
 
 jwt:
-  secret: fitness-admin-secret-key-2026-change-in-production
-  expiration: 86400000
+  secret: ${lnpbqc.properties.jwt.secret}
+  expiration: ${lnpbqc.properties.jwt.expiration}
 
 server:
-  port: 8080
+  port: ${lnpbqc.properties.port}

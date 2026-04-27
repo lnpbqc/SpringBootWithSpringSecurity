@@ -1,7 +1,7 @@
 package org.example.backend;
 
 import jakarta.annotation.PostConstruct;
-import org.example.backend.Repository.UserRepository;
+import org.example.backend.repository.UserRepository;
 import org.example.backend.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;

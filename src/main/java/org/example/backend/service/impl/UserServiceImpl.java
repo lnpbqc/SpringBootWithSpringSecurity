@@ -1,6 +1,6 @@
 package org.example.backend.service.impl;
 
-import org.example.backend.Repository.UserRepository;
+import org.example.backend.repository.UserRepository;
 import org.example.backend.entity.User;
 import org.example.backend.service.UserService;
 import org.example.backend.util.JwtUtil;
@@ -14,9 +14,9 @@ import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements UserService {
-    private UserRepository userRepository;
-    private PasswordEncoder passwordEncoder;
-    private JwtUtil jwtUtil;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     public UserServiceImpl(
             @Autowired UserRepository userRepository,
